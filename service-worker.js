@@ -1,11 +1,11 @@
-const CACHE_NAME = "aimc-cache-v1";
-
 self.addEventListener("install", (event) => {
-    self.skipWaiting();
+    console.log("Service Worker Installed");
 });
 
 self.addEventListener("activate", (event) => {
-    console.log("Service Worker Activated");
+    console.log("Service Worker Active");
 });
 
-self.addEventListener("fetch", (event) => {});
+self.addEventListener("fetch", () => {
+    // No caching (safe basic PWA)
+});
