@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AIMC Mess App Installer</title>
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0d9488">
+
+<!-- Icons -->
+<link rel="icon" href="https://aimchostelsmess1.xo.je/assets/images/aimc.png">
+
+<!-- WhatsApp Preview -->
+<meta property="og:title" content="AIMC Mess App">
+<meta property="og:description" content="Install AIMC Mess Poll System">
+<meta property="og:image" content="https://aimchostelsmess1.xo.je/assets/images/aimc.png">
+<meta property="og:url" content="https://aimchostelsmess1.xo.je">
+<meta property="og:type" content="website">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0d9488,#134e4a);
+    color:white;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:420px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+.logo{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    border-radius:20px;
+    background:white;
+    padding:10px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+p{
+    opacity:0.9;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.install-btn{
+    width:100%;
+    border:none;
+    outline:none;
+    padding:16px;
+    border-radius:60px;
+    background:white;
+    color:#0d9488;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s ease;
+    display:none;
+}
+
+.install-btn:hover{
+    transform:translateY(-2px);
+}
+
+.loader{
+    font-size:15px;
+    opacity:0.85;
+}
+
+.error{
+    margin-top:15px;
+    font-size:14px;
+    color:#ffd5d5;
+    line-height:1.5;
+}
+
+.open-btn{
+    width:100%;
+    display:inline-block;
+    padding:15px;
+    border-radius:60px;
+    background:white;
+    color:#0d9488;
+    text-decoration:none;
+    font-weight:700;
+    margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <img 
+        src="https://aimchostelsmess1.xo.je/assets/images/aimc.png"
+        class="logo"
+        alt="AIMC"
+    >
+
+    <h1>AIMC Mess App</h1>
+
+    <p>
+        Preparing app installation...
+    </p>
+
+    <button id="installBtn" class="install-btn">
+        📲 Install App
+    </button>
+
+    <div class="loader" id="loader">
+        Please wait...
+    </div>
+
+    <div class="error" id="error"></div>
+
+</div>
+
+<script>
+
+// REGISTER SERVICE WORKER
+if ('serviceWorker' in navigator) {
+
+    navigator.serviceWorker.register('/service-worker.js')
+    .then(() => {
+        console.log('Service Worker Registered');
+    })
+    .catch(err => {
+        console.log('SW Error:', err);
+    });
+}
+
+const installBtn = document.getElementById('installBtn');
+const loader = document.getElementById('loader');
+const errorBox = document.getElementById('error');
+
+// INSTALL PROMPT
+window.addEventListener('beforeinstallprompt', async (e) => {
+
+    e.preventDefault();
+
+    loader.style.display = 'none';
+    installBtn.style.display = 'block';
+
+    // AUTO OPEN INSTALL PROMPT
+    e.prompt();
+
+    const result = await e.userChoice;
+
+    console.log(result.outcome);
+
+});
+
+// BUTTON INSTALL
+installBtn.addEventListener('click', async () => {
+
+    const event = window.deferredPrompt;
+
+    if(event){
+        event.prompt();
+    }
+
+});
+
+// IF INSTALL NOT AVAILABLE
+setTimeout(() => {
+
+    if(installBtn.style.display !== 'block'){
+
+        loader.style.display = 'none';
+
+        errorBox.innerHTML = `
+            Install popup not available.<br><br>
+            Open this page directly in Chrome browser.<br><br>
+            Then use:<br>
+            <b>Menu → Add to Home Screen</b>
+        `;
+
+    }
+
+}, 5000);
+
+</script>
+
+</body>
+</html>
